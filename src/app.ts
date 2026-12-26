@@ -7,12 +7,7 @@ import { usersTable } from "./db/schema/users"
 
 export const app = express()
 
-export type NewUser = {
-	id: number
-	name: string
-	age: number
-	email: string
-}
+
 
 const corsOptions = {
 	origin: ["http://localhost:5000"],
