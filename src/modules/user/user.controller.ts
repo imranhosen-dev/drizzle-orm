@@ -28,18 +28,54 @@ export const getAllUsers = async (_req: Request, res: Response) => {
 	})
 }
 
-
 // get single user by id
 
-export const getUserById = async (req:Request, res:Response) =>{
-	const id = Number(req.params.id);
+export const getUserById = async (req: Request, res: Response) => {
+	const id = Number(req.params.id)
 	const user = await userService.getUserById(id)
-	if(!user){
-		res.status(404).json({success:false, message: 'User not found'})
+	if (!user) {
+		res.status(404).json({ success: false, message: "User not found" })
 	}
 	res.status(200).json({
-		success:true,
-		message: 'User retrived successfully.',
-		data: user
+		success: true,
+		message: "User retrived successfully.",
+		data: user,
+	})
+}
+
+// update user
+export const updateUser = async (req: Request, res: Response) => {
+	const id = Number(req.body.id)
+	const result = await userService.updateUser(id, req.body)
+	if (!result.ok) {
+		const statusCode = result.reason === "NOT_FOUND" ? 404 : 409
+		res.status(statusCode).json({
+			success: false,
+			message: result.error,
+		})
+		return
+	}
+	res.status(200).json({
+		success: true,
+		message: "User update successfull.",
+		data: result.data,
+	})
+}
+
+// delete user
+
+export const deleteUser = async (req: Request, res: Response) => {
+	const id = Number(req.params.id)
+	const user = await userService.deleteUser(id)
+	if (!user) {
+		res.status(404).json({
+			success: false,
+			message: "User not found",
+		})
+	}
+	res.status(200).json({
+		success: true,
+		message: "User delete successfully.",
+		data: user,
 	})
 }
