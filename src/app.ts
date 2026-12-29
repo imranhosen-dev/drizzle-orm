@@ -25,3 +25,4 @@ app.get("/", (_req: Request, res: Response) => {
 })
 
 app.use("/api/users", userRoutes)
+
