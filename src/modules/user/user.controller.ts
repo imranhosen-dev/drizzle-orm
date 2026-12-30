@@ -1,9 +1,20 @@
 import type { Request, Response } from "express"
+import { z } from "zod"
 import * as userService from "./user.service"
+import { createUserSchema } from "./user.validation"
 
 // create user controller
 export const createUser = async (req: Request, res: Response) => {
-	const result = await userService.createUser(req.body)
+	const parsed = createUserSchema.safeParse(req.body)
+	if (!parsed.success) {
+		res.status(400).json({
+			success: false,
+			message: parsed.error.issues[0]?.message ?? "validation failed",
+			error: z.flattenError(parsed.error),
+		})
+		return
+	}
+	const result = await userService.createUser(parsed.data)
 	if (!result.ok) {
 		res.status(409).json({
 			success: false,
@@ -45,7 +56,7 @@ export const getUserById = async (req: Request, res: Response) => {
 
 // update user
 export const updateUser = async (req: Request, res: Response) => {
-	const id = Number(req.body.id)
+	const id = Number(req.params.id)
 	const result = await userService.updateUser(id, req.body)
 	if (!result.ok) {
 		const statusCode = result.reason === "NOT_FOUND" ? 404 : 409
