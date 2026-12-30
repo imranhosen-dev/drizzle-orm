@@ -15,3 +15,5 @@ export const createUserSchema = z.object({
 		.max(255, { error: "email is not valid and maximum 255 characters" })
 		.toLowerCase(),
 })
+
+export type createUserInputType = z.infer<typeof createUserSchema>
