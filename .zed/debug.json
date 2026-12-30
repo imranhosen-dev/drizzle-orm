@@ -1,0 +1,18 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+    {
+        "adapter": "JavaScript",
+        "label": "package.json > lint",
+        "request": "launch",
+        "type": "pwa-node",
+        "args": ["run", "lint"],
+        "cwd": "/home/imran/CODING/backend/drizzle-orm/taskflow",
+        "runtimeExecutable": "$ZED_CUSTOM_TYPESCRIPT_RUNNER",
+        "env": {},
+        "runtimeArgs": ["--inspect-brk"],
+        "console": "integratedTerminal",
+    },
+]
