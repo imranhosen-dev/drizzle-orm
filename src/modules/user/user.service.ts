@@ -1,5 +1,6 @@
 import type { NewUser } from "../../db/schema/users"
 import * as userRepository from "./user.repository"
+import type { createUserInputType } from "./user.validation";
 
 export const getAllUsers = () => {
 	return userRepository.findAll()
@@ -10,7 +11,7 @@ export const getUserById = (id: number) => {
 }
 
 // create user
-export const createUser = async (payload: NewUser) => {
+export const createUser = async (payload: createUserInputType) => {
 	const exiting = await userRepository.findByEmail(payload.email)
 	if (exiting) {
 		return { ok: false as const, error: "Email already in use" }
@@ -54,3 +55,4 @@ export const updateUser = async (id: number, payload: Partial<NewUser>) => {
 export const deleteUser = (id: number) => {
 	return userRepository.remove(id)
 }
+ 
